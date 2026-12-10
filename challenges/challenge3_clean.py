@@ -9,7 +9,15 @@ import polars as pl
 
 def clean(events: pl.DataFrame, users: pl.DataFrame) -> pl.DataFrame:
     """Return only the events that you can trust for the metric."""
-    raise NotImplementedError("TODO")
+    return (
+        events
+        .join(users, on="user_id", how="inner")
+        .filter(
+            pl.col("sign_up_date").is_not_null()
+            & (pl.col("ts") >= pl.col("sign_up_date"))
+        )
+        .drop("sign_up_date")
+    )
 
 
 def monthly_churn(events: pl.DataFrame, users: pl.DataFrame) -> pl.DataFrame:
