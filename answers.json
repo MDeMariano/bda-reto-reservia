@@ -1,5 +1,5 @@
 {
-  "n_users": null,
-  "plans": [],
-  "first_event": null
+  "n_users": 2000,
+  "plans": ["basic","plus","premium"],
+  "first_event": "2026-09-01"
 }
